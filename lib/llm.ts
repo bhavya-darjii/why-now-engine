@@ -7,11 +7,14 @@ export const MODEL_JUDGE = process.env.WHYNOW_MODEL_JUDGE || "claude-opus-5-5";
 export const MODEL_FAST = process.env.WHYNOW_MODEL_FAST || "claude-haiku-5-5";
 
 // Optional Gemini fallback models used when ANTHROPIC_API_KEY is absent and GEMINI_API_KEY is set.
-export const GEMINI_MODEL_JUDGE = process.env.WHYNOW_GEMINI_MODEL_JUDGE || "gemini-3.6-flash";
+export const GEMINI_MODEL_JUDGE = process.env.WHYNOW_GEMINI_MODEL_JUDGE || "gemini-3-flash-preview";
 export const GEMINI_MODEL_FAST = process.env.WHYNOW_GEMINI_MODEL_FAST || "gemini-3.5-flash-lite";
 
-const GEMINI_FALLBACK_JUDGE = ["gemini-3.6-flash", "gemini-3.5-flash", "gemini-3.5-flash-lite"];
-const GEMINI_FALLBACK_FAST = ["gemini-3.5-flash-lite", "gemini-3.5-flash", "gemini-3.6-flash"];
+const GEMINI_FALLBACK_JUDGE = ["gemini-3-flash-preview", "gemini-3.5-flash-lite", "gemini-3.6-flash", "gemini-3.5-flash", "gemini-3.1-flash-lite"];
+const GEMINI_FALLBACK_FAST = ["gemini-3.5-flash-lite", "gemini-3-flash-preview", "gemini-3.1-flash-lite", "gemini-3.5-flash", "gemini-3.6-flash"];
+
+// Models that returned a daily free-tier cap (skip them for the rest of this process).
+const exhaustedGeminiModels = new Set<string>();
 
 // $ per 1M tokens (input, output). Used for the live cost meter only.
 const PRICES: Record<string, [number, number]> = {
@@ -19,11 +22,13 @@ const PRICES: Record<string, [number, number]> = {
   "claude-sonnet-5-5": [2, 10],
   "claude-haiku-5-5": [0.1, 0.5],
   "gemini-2.5-pro": [1.25, 10],
+  "gemini-3-flash-preview": [0.3, 2.5],
   "gemini-3.8-flash": [0.3, 2.5],
   "gemini-3.6-flash": [0.3, 2.5],
   "gemini-3.5-flash": [0.3, 2.5],
   "gemini-2.5-flash": [0.3, 2.5],
   "gemini-3.5-flash-lite": [0.1, 0.4],
+  "gemini-3.1-flash-lite": [0.1, 0.4],
   "gemini-2.5-flash-lite": [0.1, 0.4],
 };
 
@@ -128,57 +133,78 @@ async function structuredGemini<S extends z.ZodType>(opts: {
     });
 
     let lastErr: Error | null = null;
-    for (const geminiModel of modelChain) {
-      const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(geminiModel)}:generateContent`;
-      for (let attempt = 0; attempt < 2; attempt++) {
-        try {
-          const res = await fetch(url, {
-            method: "POST",
-            headers: { "Content-Type": "application/json", "x-goog-api-key": key },
-            body,
-            signal: AbortSignal.timeout(45_000),
-          });
-          if (res.status === 429 || res.status === 404 || res.status >= 500) {
-            const errText = await res.text().catch(() => "");
-            lastErr = new Error(`Gemini (${geminiModel}) HTTP ${res.status}: ${errText.slice(0, 200)}`);
-            // On 404 or 429/503, fail over quickly to the next model in the chain after 1 short retry.
-            if (res.status !== 404 && attempt === 0) {
+    for (let pass = 0; pass < 2; pass++) {
+      let shortestRetryMs: number | null = null;
+      const activeChain = modelChain.filter((m) => !exhaustedGeminiModels.has(m));
+      const candidates = activeChain.length ? activeChain : modelChain;
+
+      for (const geminiModel of candidates) {
+        const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(geminiModel)}:generateContent`;
+        for (let attempt = 0; attempt < 2; attempt++) {
+          try {
+            const res = await fetch(url, {
+              method: "POST",
+              headers: { "Content-Type": "application/json", "x-goog-api-key": key },
+              body,
+              signal: AbortSignal.timeout(45_000),
+            });
+            if (res.status === 429 || res.status === 404 || res.status >= 500) {
+              const errText = await res.text().catch(() => "");
+              lastErr = new Error(`Gemini (${geminiModel}) HTTP ${res.status}: ${errText.slice(0, 200)}`);
+              const isDailyCap = res.status === 429 && (/per day|free_tier_requests.*limit:\s*20|\d+h\d+m/i.test(errText));
+              if (res.status === 404 || isDailyCap) {
+                exhaustedGeminiModels.add(geminiModel);
+                break; // skip immediately to next model in the chain
+              }
+              if (res.status === 429) {
+                const retryMatch = /retry in\s+(\d+(?:\.\d+)?)s/i.exec(errText);
+                const retryMs = retryMatch ? Math.ceil(Number(retryMatch[1]) * 1000) : 6000;
+                if (shortestRetryMs == null || retryMs < shortestRetryMs) shortestRetryMs = retryMs;
+                break; // try another model first before waiting on RPM backoff
+              }
+              if (attempt === 0) {
+                await new Promise((r) => setTimeout(r, 800 + Math.random() * 300));
+                continue;
+              }
+              break;
+            }
+            if (!res.ok) {
+              const errText = await res.text().catch(() => "");
+              throw new Error(`Gemini (${geminiModel}) HTTP ${res.status}: ${errText.slice(0, 300)}`);
+            }
+            const data = (await res.json()) as {
+              candidates?: { finishReason?: string; content?: { parts?: { text?: string }[] } }[];
+              usageMetadata?: { promptTokenCount?: number; candidatesTokenCount?: number; thoughtsTokenCount?: number };
+            };
+            const u = data.usageMetadata;
+            opts.meter.add(geminiModel, {
+              input_tokens: u?.promptTokenCount ?? 0,
+              output_tokens: (u?.candidatesTokenCount ?? 0) + (u?.thoughtsTokenCount ?? 0),
+            });
+            const cand = data.candidates?.[0];
+            if (!cand || cand.finishReason === "SAFETY" || cand.finishReason === "PROHIBITED_CONTENT" || cand.finishReason === "RECITATION") {
+              throw new ModelRefused(`Model declined this request (${cand?.finishReason ?? "empty"})`);
+            }
+            const rawText = (cand.content?.parts ?? []).map((p) => p.text ?? "").join("");
+            const parsed = JSON.parse(stripCodeFence(rawText));
+            return opts.schema.parse(parsed);
+          } catch (e) {
+            if (e instanceof BudgetExceeded || e instanceof ModelRefused) throw e;
+            if (e instanceof SyntaxError || e instanceof z.ZodError) throw e;
+            lastErr = e as Error;
+            if (attempt === 0) {
               await new Promise((r) => setTimeout(r, 800 + Math.random() * 300));
               continue;
             }
             break;
           }
-          if (!res.ok) {
-            const errText = await res.text().catch(() => "");
-            throw new Error(`Gemini (${geminiModel}) HTTP ${res.status}: ${errText.slice(0, 300)}`);
-          }
-          const data = (await res.json()) as {
-            candidates?: { finishReason?: string; content?: { parts?: { text?: string }[] } }[];
-            usageMetadata?: { promptTokenCount?: number; candidatesTokenCount?: number; thoughtsTokenCount?: number };
-          };
-          const u = data.usageMetadata;
-          opts.meter.add(geminiModel, {
-            input_tokens: u?.promptTokenCount ?? 0,
-            output_tokens: (u?.candidatesTokenCount ?? 0) + (u?.thoughtsTokenCount ?? 0),
-          });
-          const cand = data.candidates?.[0];
-          if (!cand || cand.finishReason === "SAFETY" || cand.finishReason === "PROHIBITED_CONTENT" || cand.finishReason === "RECITATION") {
-            throw new ModelRefused(`Model declined this request (${cand?.finishReason ?? "empty"})`);
-          }
-          const rawText = (cand.content?.parts ?? []).map((p) => p.text ?? "").join("");
-          const parsed = JSON.parse(stripCodeFence(rawText));
-          return opts.schema.parse(parsed);
-        } catch (e) {
-          if (e instanceof BudgetExceeded || e instanceof ModelRefused) throw e;
-          if (e instanceof SyntaxError || e instanceof z.ZodError) throw e;
-          lastErr = e as Error;
-          if (attempt === 0) {
-            await new Promise((r) => setTimeout(r, 800 + Math.random() * 300));
-            continue;
-          }
-          break;
         }
       }
+      if (pass === 0 && shortestRetryMs != null) {
+        await new Promise((r) => setTimeout(r, Math.min(shortestRetryMs + 500, 18_000)));
+        continue;
+      }
+      break;
     }
     throw lastErr ?? new Error("Gemini call failed across fallback chain");
   }

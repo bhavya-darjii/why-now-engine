@@ -104,6 +104,15 @@ export function installNetwork(): Network {
     if (host === "api.anthropic.com") {
       if (ctx.realModel) {
         log.requests.push({ kind: "anthropic-real", url: href });
+        try {
+          const b = JSON.parse(String(init?.body ?? "{}")) as { system?: unknown; messages?: { content?: unknown }[] };
+          const sys = typeof b.system === "string" ? b.system : JSON.stringify(b.system ?? "");
+          const c0 = b.messages?.[0]?.content;
+          const usr = typeof c0 === "string" ? c0 : JSON.stringify(c0 ?? "");
+          log.prompts.push({ stage: "anthropic-real", system: sys, user: usr });
+        } catch {
+          /* ignore non-JSON body */
+        }
         return realFetch(input as Parameters<typeof fetch>[0], init);
       }
       return block(ctx, `request to api.anthropic.com (${url.pathname})`);
@@ -111,6 +120,17 @@ export function installNetwork(): Network {
     if (host === "generativelanguage.googleapis.com") {
       if (ctx.realModel) {
         log.requests.push({ kind: "gemini-real", url: href });
+        try {
+          const b = JSON.parse(String(init?.body ?? "{}")) as {
+            systemInstruction?: { parts?: { text?: string }[] };
+            contents?: { parts?: { text?: string }[] }[];
+          };
+          const sys = (b.systemInstruction?.parts ?? []).map((p) => p.text ?? "").join("\n");
+          const usr = (b.contents ?? []).flatMap((c) => (c.parts ?? []).map((p) => p.text ?? "")).join("\n");
+          log.prompts.push({ stage: "gemini-real", system: sys, user: usr });
+        } catch {
+          /* ignore non-JSON body */
+        }
         return realFetch(input as Parameters<typeof fetch>[0], init);
       }
       return block(ctx, `request to generativelanguage.googleapis.com (${url.pathname})`);
