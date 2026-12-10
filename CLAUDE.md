@@ -111,3 +111,8 @@ Partitions to cover: 3 unseen products (dev tool, HR SaaS, India vertical SaaS);
 - Code map: `lib/pipeline.ts` (stages, caps, prompts), `lib/score.ts` (formula), `lib/sources.ts` (Google News, HN, careers boards, link check), `lib/llm.ts` (model calls, cost meter), `lib/ledger.ts`, `app/api/*` (plan + streaming run), `app/page.tsx` (UI).
 - Keys live only in `.env.local` (gitignored). Never commit a key. `.env.example` lists the variables.
 - Route segment config `runtime` is NOT allowed (cacheComponents is on); Node is the default.
+
+## Skill-pack upgrades (added after build v1)
+- outreach_angle follows the 3-line cold email (pain / proof placeholder / low-friction CTA, <80 words). The proof line is always a placeholder for the SDR; the model never invents customers or metrics.
+- Ranked leads get `priority` in code: act_today (score >= 60 and confidence not low), this_week (>= 40), watch (else).
+- Context map for Claude: `graph-out/CONTEXT_MAP.md` (built with the context-graph-builder skill). Rebuild after big changes.

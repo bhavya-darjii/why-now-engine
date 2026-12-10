@@ -103,6 +103,7 @@ export interface Lead {
   why_now: string;
   why_fit: string;
   outreach_angle: string;
+  priority: "act_today" | "this_week" | "watch" | null; // signal-to-action routing, derived in code for ranked leads
   buyer_role: string; // a ROLE to approach (e.g. "Head of Operations"), never a named person (DPDP/GDPR)
   checker: Checker | null;
   score: number; // 0-100, computed in code

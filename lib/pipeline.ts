@@ -243,7 +243,7 @@ async function judge(lead: Lead, plan: Plan, icp: string, windowDays: number, me
         "same_company_across_signals: false if the signals might describe different companies sharing a name.",
         "why_now: one sentence linking the dated signal(s) to the product's problem. It is a prediction: never claim the company will buy or has intent confirmed.",
         "buyer_role: the job title of the role most likely to own this problem at this company (e.g. 'Head of Operations'). A role only: never name a person.",
-        "outreach_angle: a 2-3 sentence first-touch opener for a human SDR to review, anchored on the specific dated event. No flattery without a fact.",
+        "outreach_angle: a first-touch cold email for a human SDR to review, using the 3-line framework, under 80 words, no greeting fluff, no links. Line 1 (PAIN): a specific observation built from the dated signal and what it usually means for this company (timeline hook, e.g. 'Saw you raised X on <month> and are hiring Y; teams at that stage usually hit Z'). Line 2 (PROOF): write exactly '[proof: one result for a similar customer, SDR to fill in]'. Never invent a customer, metric or case study. Line 3 (CTA): a low-friction ask such as 'Worth a quick look?'. Put a line break between lines. No flattery without a fact.",
         UNTRUSTED_RULE,
       ].join("\n"),
       user: [
@@ -430,6 +430,7 @@ export async function runPipeline(input: RunInput, emit: (e: RunEvent) => void):
           why_fit: "",
           outreach_angle: "",
           buyer_role: "",
+          priority: null,
           checker: null,
           score: 0,
           confidence: "low",
@@ -532,6 +533,8 @@ export async function runPipeline(input: RunInput, emit: (e: RunEvent) => void):
       lead.reasons.push(`Score ${lead.score} below the ranking threshold (${RANK_THRESHOLD})`);
     } else {
       lead.status = "ranked";
+      // Signal-to-action routing (code, not the model): what the SDR should do and how soon.
+      lead.priority = lead.score >= 60 && lead.confidence !== "low" ? "act_today" : lead.score >= 40 ? "this_week" : "watch";
     }
   }
 

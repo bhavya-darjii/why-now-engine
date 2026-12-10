@@ -35,6 +35,12 @@ const TYPE_COLORS: Record<SignalType, string> = {
   pain: "bg-orange-100 text-orange-800",
 };
 
+const PRIORITY = {
+  act_today: { label: "Act today", cls: "bg-emerald-700 text-white" },
+  this_week: { label: "This week", cls: "bg-emerald-100 text-emerald-800" },
+  watch: { label: "Watch list", cls: "bg-stone-200 text-stone-700" },
+} as const;
+
 function Badge({ type }: { type: SignalType }) {
   return <span className={`rounded px-1.5 py-0.5 text-[11px] font-medium ${TYPE_COLORS[type]}`}>{type}</span>;
 }
@@ -137,10 +143,10 @@ export default function Home() {
 
   function exportCsv() {
     if (!result) return;
-    const rows = [["rank", "company", "score", "confidence", "why_now", "signal_type", "signal_date", "source_url", "quote", "buyer_role", "outreach_draft"]];
+    const rows = [["rank", "company", "score", "priority", "confidence", "why_now", "signal_type", "signal_date", "source_url", "quote", "buyer_role", "outreach_draft"]];
     reranked.forEach(({ lead, adj }, i) => {
       const s = lead.signals[0];
-      rows.push([String(i + 1), lead.company, String(adj), lead.confidence, lead.why_now, s?.type ?? "", s ? fmtDate(s.published_at) : "", s?.url ?? "", s?.quote ?? "", lead.buyer_role, lead.outreach_angle]);
+      rows.push([String(i + 1), lead.company, String(adj), lead.priority ?? "", lead.confidence, lead.why_now, s?.type ?? "", s ? fmtDate(s.published_at) : "", s?.url ?? "", s?.quote ?? "", lead.buyer_role, lead.outreach_angle]);
     });
     const csv = rows.map((r) => r.map((c) => `"${String(c).replace(/"/g, '""')}"`).join(",")).join("\n");
     const a = document.createElement("a");
@@ -328,6 +334,7 @@ function LeadCard({ lead, rank, shownScore, moved, breakdown }: { lead: Lead; ra
         <div className="flex-1">
           <div className="flex flex-wrap items-center gap-2">
             <h3 className="text-lg font-semibold">{lead.company}</h3>
+            {lead.priority && <span className={`rounded px-2 py-0.5 text-xs font-semibold ${PRIORITY[lead.priority].cls}`}>{PRIORITY[lead.priority].label}</span>}
             <span className={`rounded px-2 py-0.5 text-xs ${conf}`}>{lead.confidence} confidence</span>
             {moved !== 0 && <span className={`text-xs ${moved > 0 ? "text-emerald-700" : "text-red-700"}`}>{moved > 0 ? `▲${moved}` : `▼${-moved}`} vs all signals</span>}
           </div>
@@ -387,7 +394,7 @@ function LeadCard({ lead, rank, shownScore, moved, breakdown }: { lead: Lead; ra
           <span className="font-semibold">Outreach angle{lead.buyer_role ? ` · approach: ${lead.buyer_role} (role, not a person)` : ""} · draft for human review, never auto-sent</span>
           <button className="rounded border border-blue-300 bg-white px-2 py-0.5" onClick={() => { navigator.clipboard.writeText(lead.outreach_angle); setCopied(true); }}>{copied ? "Copied" : "Copy"}</button>
         </div>
-        {lead.outreach_angle}
+        <div className="whitespace-pre-line">{lead.outreach_angle}</div>
       </div>
     </article>
   );

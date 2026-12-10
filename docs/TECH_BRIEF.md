@@ -51,6 +51,12 @@ They also see the **Rejected list with reasons**, so they don't blindly trust th
 - **Not proven yet:** whether the predictions come true. The **prediction ledger** stores each ranked lead with a "check on day 30" date, so it is measurable.
 - **Region:** Google News edition is US or India; non-English sources are mostly missed.
 
+## Borrowed from our GTM skill pack (say this if asked "what's industry practice?")
+- **Outreach = the 3-line cold email** (from the ai-cold-outreach skill): pain observation built from the dated signal, a proof line, a low-friction ask, under 80 words. The proof line is a **placeholder the SDR fills in**, because we never invent customers or metrics.
+- **Signal-to-action routing** (from the ai-sdr skill): each ranked lead gets a code-derived tag. **Act today** = score >= 60 and not low confidence; **This week** = 40-59; **Watch list** = 25-39. A busy SDR knows what to do in 20 seconds.
+- **Why stacking matters:** the skill pack reports single-signal outreach at about 3-5% reply rates and layered signals at about 8-15%. That's the industry case for our stacking bonus. (It's a benchmark from the pack, not our own measurement.)
+- **What we deliberately skip:** G2 and Bombora "search intent". The brief says *before* a formal software search, so we use upstream events (hiring, funding, new leader, expansion, launch, pain).
+
 ## The brownie point to volunteer
 "News says they're hiring. We go to **the company's own careers board** and confirm the role is open today, with the posting date. That's a first-party source, not a headline. Free public APIs the companies publish for job aggregators, no scraping." It also raises confidence, because two independent sources now agree.
 

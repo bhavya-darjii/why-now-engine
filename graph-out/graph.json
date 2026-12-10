@@ -1,0 +1,1806 @@
+{
+  "root": "whynow",
+  "stats": {
+    "files_parsed": 17,
+    "nodes": 130,
+    "edges": 120
+  },
+  "nodes": {
+    "file:AGENTS.md": {
+      "id": "file:AGENTS.md",
+      "type": "file",
+      "name": "AGENTS.md",
+      "file": "AGENTS.md",
+      "line": 1,
+      "meta": {
+        "lines": 18
+      }
+    },
+    "doc:AGENTS.md:This is NOT the Next.js you know": {
+      "id": "doc:AGENTS.md:This is NOT the Next.js you know",
+      "type": "doc_section",
+      "name": "This is NOT the Next.js you know",
+      "file": "AGENTS.md",
+      "line": 3,
+      "meta": {}
+    },
+    "doc:AGENTS.md:Next.js upgrade reminders": {
+      "id": "doc:AGENTS.md:Next.js upgrade reminders",
+      "type": "doc_section",
+      "name": "Next.js upgrade reminders",
+      "file": "AGENTS.md",
+      "line": 13,
+      "meta": {}
+    },
+    "file:CLAUDE.md": {
+      "id": "file:CLAUDE.md",
+      "type": "file",
+      "name": "CLAUDE.md",
+      "file": "CLAUDE.md",
+      "line": 1,
+      "meta": {
+        "lines": 119
+      }
+    },
+    "doc:CLAUDE.md:Why-Now Engine \u2014 build spec (Mesa GTM Buildathon, PS3 \u00b7 SBL.": {
+      "id": "doc:CLAUDE.md:Why-Now Engine \u2014 build spec (Mesa GTM Buildathon, PS3 \u00b7 SBL.",
+      "type": "doc_section",
+      "name": "Why-Now Engine \u2014 build spec (Mesa GTM Buildathon, PS3 \u00b7 SBL.so)",
+      "file": "CLAUDE.md",
+      "line": 1,
+      "meta": {}
+    },
+    "doc:CLAUDE.md:The brief (PS3, SBL.so)": {
+      "id": "doc:CLAUDE.md:The brief (PS3, SBL.so)",
+      "type": "doc_section",
+      "name": "The brief (PS3, SBL.so)",
+      "file": "CLAUDE.md",
+      "line": 6,
+      "meta": {}
+    },
+    "doc:CLAUDE.md:Outcome requirement (L1 \u2014 write the outcome before the promp": {
+      "id": "doc:CLAUDE.md:Outcome requirement (L1 \u2014 write the outcome before the promp",
+      "type": "doc_section",
+      "name": "Outcome requirement (L1 \u2014 write the outcome before the prompt)",
+      "file": "CLAUDE.md",
+      "line": 9,
+      "meta": {}
+    },
+    "doc:CLAUDE.md:Five pre-build decisions (L1/L4)": {
+      "id": "doc:CLAUDE.md:Five pre-build decisions (L1/L4)",
+      "type": "doc_section",
+      "name": "Five pre-build decisions (L1/L4)",
+      "file": "CLAUDE.md",
+      "line": 13,
+      "meta": {}
+    },
+    "doc:CLAUDE.md:Architecture decision (L6: \"Most problems are pipelines. Bui": {
+      "id": "doc:CLAUDE.md:Architecture decision (L6: \"Most problems are pipelines. Bui",
+      "type": "doc_section",
+      "name": "Architecture decision (L6: \"Most problems are pipelines. Build the simpler thing",
+      "file": "CLAUDE.md",
+      "line": 20,
+      "meta": {}
+    },
+    "doc:CLAUDE.md:Components map (L4/L8 format: Actor \u00d7 Trigger/Input/Context/": {
+      "id": "doc:CLAUDE.md:Components map (L4/L8 format: Actor \u00d7 Trigger/Input/Context/",
+      "type": "doc_section",
+      "name": "Components map (L4/L8 format: Actor \u00d7 Trigger/Input/Context/Processing/AI/Output",
+      "file": "CLAUDE.md",
+      "line": 30,
+      "meta": {}
+    },
+    "doc:CLAUDE.md:State object (L6 \u2014 schema fixed before the run)": {
+      "id": "doc:CLAUDE.md:State object (L6 \u2014 schema fixed before the run)",
+      "type": "doc_section",
+      "name": "State object (L6 \u2014 schema fixed before the run)",
+      "file": "CLAUDE.md",
+      "line": 40,
+      "meta": {}
+    },
+    "doc:CLAUDE.md:Evidence map (L4 \u2014 \"enough\" is defined by the decision)": {
+      "id": "doc:CLAUDE.md:Evidence map (L4 \u2014 \"enough\" is defined by the decision)",
+      "type": "doc_section",
+      "name": "Evidence map (L4 \u2014 \"enough\" is defined by the decision)",
+      "file": "CLAUDE.md",
+      "line": 49,
+      "meta": {}
+    },
+    "doc:CLAUDE.md:Scoring (deterministic code, so \"run it twice \u2192 same verdict": {
+      "id": "doc:CLAUDE.md:Scoring (deterministic code, so \"run it twice \u2192 same verdict",
+      "type": "doc_section",
+      "name": "Scoring (deterministic code, so \"run it twice \u2192 same verdict\", L7)",
+      "file": "CLAUDE.md",
+      "line": 62,
+      "meta": {}
+    },
+    "doc:CLAUDE.md:Maker\u2013checker + human in the loop": {
+      "id": "doc:CLAUDE.md:Maker\u2013checker + human in the loop",
+      "type": "doc_section",
+      "name": "Maker\u2013checker + human in the loop",
+      "file": "CLAUDE.md",
+      "line": 66,
+      "meta": {}
+    },
+    "doc:CLAUDE.md:Tools \u2014 four golden rules (L6: what it does / when to use / ": {
+      "id": "doc:CLAUDE.md:Tools \u2014 four golden rules (L6: what it does / when to use / ",
+      "type": "doc_section",
+      "name": "Tools \u2014 four golden rules (L6: what it does / when to use / when NOT to use / wh",
+      "file": "CLAUDE.md",
+      "line": 71,
+      "meta": {}
+    },
+    "doc:CLAUDE.md:Retry table (L6 two-question grid)": {
+      "id": "doc:CLAUDE.md:Retry table (L6 two-question grid)",
+      "type": "doc_section",
+      "name": "Retry table (L6 two-question grid)",
+      "file": "CLAUDE.md",
+      "line": 74,
+      "meta": {}
+    },
+    "doc:CLAUDE.md:Guardrails (the bouncer)": {
+      "id": "doc:CLAUDE.md:Guardrails (the bouncer)",
+      "type": "doc_section",
+      "name": "Guardrails (the bouncer)",
+      "file": "CLAUDE.md",
+      "line": 84,
+      "meta": {}
+    },
+    "doc:CLAUDE.md:Evals (L7) \u2014 kill criteria first": {
+      "id": "doc:CLAUDE.md:Evals (L7) \u2014 kill criteria first",
+      "type": "doc_section",
+      "name": "Evals (L7) \u2014 kill criteria first",
+      "file": "CLAUDE.md",
+      "line": 93,
+      "meta": {}
+    },
+    "doc:CLAUDE.md:Production (L8 five questions) + Rent/Own (L10)": {
+      "id": "doc:CLAUDE.md:Production (L8 five questions) + Rent/Own (L10)",
+      "type": "doc_section",
+      "name": "Production (L8 five questions) + Rent/Own (L10)",
+      "file": "CLAUDE.md",
+      "line": 100,
+      "meta": {}
+    },
+    "doc:CLAUDE.md:Build order (ship the loop before the extras)": {
+      "id": "doc:CLAUDE.md:Build order (ship the loop before the extras)",
+      "type": "doc_section",
+      "name": "Build order (ship the loop before the extras)",
+      "file": "CLAUDE.md",
+      "line": 105,
+      "meta": {}
+    },
+    "doc:CLAUDE.md:Repo notes for Claude Code": {
+      "id": "doc:CLAUDE.md:Repo notes for Claude Code",
+      "type": "doc_section",
+      "name": "Repo notes for Claude Code",
+      "file": "CLAUDE.md",
+      "line": 108,
+      "meta": {}
+    },
+    "doc:CLAUDE.md:Skill-pack upgrades (added after build v1)": {
+      "id": "doc:CLAUDE.md:Skill-pack upgrades (added after build v1)",
+      "type": "doc_section",
+      "name": "Skill-pack upgrades (added after build v1)",
+      "file": "CLAUDE.md",
+      "line": 115,
+      "meta": {}
+    },
+    "file:README.md": {
+      "id": "file:README.md",
+      "type": "file",
+      "name": "README.md",
+      "file": "README.md",
+      "line": 1,
+      "meta": {
+        "lines": 27
+      }
+    },
+    "doc:README.md:Why-Now Engine": {
+      "id": "doc:README.md:Why-Now Engine",
+      "type": "doc_section",
+      "name": "Why-Now Engine",
+      "file": "README.md",
+      "line": 1,
+      "meta": {}
+    },
+    "doc:README.md:Run it locally": {
+      "id": "doc:README.md:Run it locally",
+      "type": "doc_section",
+      "name": "Run it locally",
+      "file": "README.md",
+      "line": 9,
+      "meta": {}
+    },
+    "doc:README.md:How it works": {
+      "id": "doc:README.md:How it works",
+      "type": "doc_section",
+      "name": "How it works",
+      "file": "README.md",
+      "line": 17,
+      "meta": {}
+    },
+    "doc:README.md:Guardrails": {
+      "id": "doc:README.md:Guardrails",
+      "type": "doc_section",
+      "name": "Guardrails",
+      "file": "README.md",
+      "line": 24,
+      "meta": {}
+    },
+    "file:eslint.config.mjs": {
+      "id": "file:eslint.config.mjs",
+      "type": "file",
+      "name": "eslint.config.mjs",
+      "file": "eslint.config.mjs",
+      "line": 1,
+      "meta": {
+        "lines": 19
+      }
+    },
+    "module:eslint/config": {
+      "id": "module:eslint/config",
+      "type": "module",
+      "name": "eslint/config",
+      "file": "eslint.config.mjs",
+      "line": 1,
+      "meta": {}
+    },
+    "module:eslint-config-next/core-web-vitals": {
+      "id": "module:eslint-config-next/core-web-vitals",
+      "type": "module",
+      "name": "eslint-config-next/core-web-vitals",
+      "file": "eslint.config.mjs",
+      "line": 2,
+      "meta": {}
+    },
+    "module:eslint-config-next/typescript": {
+      "id": "module:eslint-config-next/typescript",
+      "type": "module",
+      "name": "eslint-config-next/typescript",
+      "file": "eslint.config.mjs",
+      "line": 3,
+      "meta": {}
+    },
+    "file:next-env.d.ts": {
+      "id": "file:next-env.d.ts",
+      "type": "file",
+      "name": "next-env.d.ts",
+      "file": "next-env.d.ts",
+      "line": 1,
+      "meta": {
+        "lines": 8
+      }
+    },
+    "file:next.config.ts": {
+      "id": "file:next.config.ts",
+      "type": "file",
+      "name": "next.config.ts",
+      "file": "next.config.ts",
+      "line": 1,
+      "meta": {
+        "lines": 18
+      }
+    },
+    "module:next": {
+      "id": "module:next",
+      "type": "module",
+      "name": "next",
+      "file": "next.config.ts",
+      "line": 1,
+      "meta": {}
+    },
+    "file:app/layout.tsx": {
+      "id": "file:app/layout.tsx",
+      "type": "file",
+      "name": "app/layout.tsx",
+      "file": "app/layout.tsx",
+      "line": 1,
+      "meta": {
+        "lines": 30
+      }
+    },
+    "module:next/font/google": {
+      "id": "module:next/font/google",
+      "type": "module",
+      "name": "next/font/google",
+      "file": "app/layout.tsx",
+      "line": 2,
+      "meta": {}
+    },
+    "func:app/layout.tsx:RootLayout": {
+      "id": "func:app/layout.tsx:RootLayout",
+      "type": "function",
+      "name": "RootLayout",
+      "file": "app/layout.tsx",
+      "line": 20,
+      "meta": {}
+    },
+    "file:app/page.tsx": {
+      "id": "file:app/page.tsx",
+      "type": "file",
+      "name": "app/page.tsx",
+      "file": "app/page.tsx",
+      "line": 1,
+      "meta": {
+        "lines": 402
+      }
+    },
+    "module:react": {
+      "id": "module:react",
+      "type": "module",
+      "name": "react",
+      "file": "app/page.tsx",
+      "line": 3,
+      "meta": {}
+    },
+    "module:@/lib/score": {
+      "id": "module:@/lib/score",
+      "type": "module",
+      "name": "@/lib/score",
+      "file": "app/page.tsx",
+      "line": 4,
+      "meta": {}
+    },
+    "module:@/lib/types": {
+      "id": "module:@/lib/types",
+      "type": "module",
+      "name": "@/lib/types",
+      "file": "app/page.tsx",
+      "line": 5,
+      "meta": {}
+    },
+    "func:app/page.tsx:Badge": {
+      "id": "func:app/page.tsx:Badge",
+      "type": "function",
+      "name": "Badge",
+      "file": "app/page.tsx",
+      "line": 44,
+      "meta": {}
+    },
+    "func:app/page.tsx:fmtDate": {
+      "id": "func:app/page.tsx:fmtDate",
+      "type": "function",
+      "name": "fmtDate",
+      "file": "app/page.tsx",
+      "line": 48,
+      "meta": {}
+    },
+    "func:app/page.tsx:Home": {
+      "id": "func:app/page.tsx:Home",
+      "type": "function",
+      "name": "Home",
+      "file": "app/page.tsx",
+      "line": 52,
+      "meta": {}
+    },
+    "func:app/page.tsx:makePlan": {
+      "id": "func:app/page.tsx:makePlan",
+      "type": "function",
+      "name": "makePlan",
+      "file": "app/page.tsx",
+      "line": 66,
+      "meta": {}
+    },
+    "func:app/page.tsx:run": {
+      "id": "func:app/page.tsx:run",
+      "type": "function",
+      "name": "run",
+      "file": "app/page.tsx",
+      "line": 84,
+      "meta": {}
+    },
+    "func:app/page.tsx:updateTrigger": {
+      "id": "func:app/page.tsx:updateTrigger",
+      "type": "function",
+      "name": "updateTrigger",
+      "file": "app/page.tsx",
+      "line": 122,
+      "meta": {}
+    },
+    "func:app/page.tsx:exportCsv": {
+      "id": "func:app/page.tsx:exportCsv",
+      "type": "function",
+      "name": "exportCsv",
+      "file": "app/page.tsx",
+      "line": 144,
+      "meta": {}
+    },
+    "env:NEXT_PUBLIC_MAX_USD": {
+      "id": "env:NEXT_PUBLIC_MAX_USD",
+      "type": "env",
+      "name": "NEXT_PUBLIC_MAX_USD",
+      "file": "app/page.tsx",
+      "line": 171,
+      "meta": {}
+    },
+    "func:app/page.tsx:LeadCard": {
+      "id": "func:app/page.tsx:LeadCard",
+      "type": "function",
+      "name": "LeadCard",
+      "file": "app/page.tsx",
+      "line": 327,
+      "meta": {}
+    },
+    "file:app/api/plan/route.ts": {
+      "id": "file:app/api/plan/route.ts",
+      "type": "file",
+      "name": "app/api/plan/route.ts",
+      "file": "app/api/plan/route.ts",
+      "line": 1,
+      "meta": {
+        "lines": 19
+      }
+    },
+    "module:next/server": {
+      "id": "module:next/server",
+      "type": "module",
+      "name": "next/server",
+      "file": "app/api/plan/route.ts",
+      "line": 1,
+      "meta": {}
+    },
+    "module:@/lib/pipeline": {
+      "id": "module:@/lib/pipeline",
+      "type": "module",
+      "name": "@/lib/pipeline",
+      "file": "app/api/plan/route.ts",
+      "line": 2,
+      "meta": {}
+    },
+    "module:@/lib/llm": {
+      "id": "module:@/lib/llm",
+      "type": "module",
+      "name": "@/lib/llm",
+      "file": "app/api/plan/route.ts",
+      "line": 3,
+      "meta": {}
+    },
+    "func:app/api/plan/route.ts:POST": {
+      "id": "func:app/api/plan/route.ts:POST",
+      "type": "function",
+      "name": "POST",
+      "file": "app/api/plan/route.ts",
+      "line": 7,
+      "meta": {}
+    },
+    "route:POST /app/api/plan/route.ts": {
+      "id": "route:POST /app/api/plan/route.ts",
+      "type": "route",
+      "name": "POST /app/api/plan/route.ts",
+      "file": "app/api/plan/route.ts",
+      "line": 1,
+      "meta": {}
+    },
+    "file:app/api/run/route.ts": {
+      "id": "file:app/api/run/route.ts",
+      "type": "file",
+      "name": "app/api/run/route.ts",
+      "file": "app/api/run/route.ts",
+      "line": 1,
+      "meta": {
+        "lines": 35
+      }
+    },
+    "module:@/lib/ledger": {
+      "id": "module:@/lib/ledger",
+      "type": "module",
+      "name": "@/lib/ledger",
+      "file": "app/api/run/route.ts",
+      "line": 2,
+      "meta": {}
+    },
+    "func:app/api/run/route.ts:POST": {
+      "id": "func:app/api/run/route.ts:POST",
+      "type": "function",
+      "name": "POST",
+      "file": "app/api/run/route.ts",
+      "line": 8,
+      "meta": {}
+    },
+    "func:app/api/run/route.ts:emit": {
+      "id": "func:app/api/run/route.ts:emit",
+      "type": "function",
+      "name": "emit",
+      "file": "app/api/run/route.ts",
+      "line": 21,
+      "meta": {}
+    },
+    "route:POST /app/api/run/route.ts": {
+      "id": "route:POST /app/api/run/route.ts",
+      "type": "route",
+      "name": "POST /app/api/run/route.ts",
+      "file": "app/api/run/route.ts",
+      "line": 1,
+      "meta": {}
+    },
+    "file:docs/TECH_BRIEF.md": {
+      "id": "file:docs/TECH_BRIEF.md",
+      "type": "file",
+      "name": "docs/TECH_BRIEF.md",
+      "file": "docs/TECH_BRIEF.md",
+      "line": 1,
+      "meta": {
+        "lines": 83
+      }
+    },
+    "doc:docs/TECH_BRIEF.md:Why-Now Engine: what we built (read this before judging)": {
+      "id": "doc:docs/TECH_BRIEF.md:Why-Now Engine: what we built (read this before judging)",
+      "type": "doc_section",
+      "name": "Why-Now Engine: what we built (read this before judging)",
+      "file": "docs/TECH_BRIEF.md",
+      "line": 1,
+      "meta": {}
+    },
+    "doc:docs/TECH_BRIEF.md:The flow in 8 steps (say it in this order)": {
+      "id": "doc:docs/TECH_BRIEF.md:The flow in 8 steps (say it in this order)",
+      "type": "doc_section",
+      "name": "The flow in 8 steps (say it in this order)",
+      "file": "docs/TECH_BRIEF.md",
+      "line": 5,
+      "meta": {}
+    },
+    "doc:docs/TECH_BRIEF.md:The scoring formula (point at the screen)": {
+      "id": "doc:docs/TECH_BRIEF.md:The scoring formula (point at the screen)",
+      "type": "doc_section",
+      "name": "The scoring formula (point at the screen)",
+      "file": "docs/TECH_BRIEF.md",
+      "line": 20,
+      "meta": {}
+    },
+    "doc:docs/TECH_BRIEF.md:Why it can't make things up": {
+      "id": "doc:docs/TECH_BRIEF.md:Why it can't make things up",
+      "type": "doc_section",
+      "name": "Why it can't make things up",
+      "file": "docs/TECH_BRIEF.md",
+      "line": 31,
+      "meta": {}
+    },
+    "doc:docs/TECH_BRIEF.md:The 3 places a human is in charge": {
+      "id": "doc:docs/TECH_BRIEF.md:The 3 places a human is in charge",
+      "type": "doc_section",
+      "name": "The 3 places a human is in charge",
+      "file": "docs/TECH_BRIEF.md",
+      "line": 39,
+      "meta": {}
+    },
+    "doc:docs/TECH_BRIEF.md:Limits we say out loud (say them before the judges find them": {
+      "id": "doc:docs/TECH_BRIEF.md:Limits we say out loud (say them before the judges find them",
+      "type": "doc_section",
+      "name": "Limits we say out loud (say them before the judges find them)",
+      "file": "docs/TECH_BRIEF.md",
+      "line": 47,
+      "meta": {}
+    },
+    "doc:docs/TECH_BRIEF.md:Borrowed from our GTM skill pack (say this if asked \"what's ": {
+      "id": "doc:docs/TECH_BRIEF.md:Borrowed from our GTM skill pack (say this if asked \"what's ",
+      "type": "doc_section",
+      "name": "Borrowed from our GTM skill pack (say this if asked \"what's industry practice?\")",
+      "file": "docs/TECH_BRIEF.md",
+      "line": 54,
+      "meta": {}
+    },
+    "doc:docs/TECH_BRIEF.md:The brownie point to volunteer": {
+      "id": "doc:docs/TECH_BRIEF.md:The brownie point to volunteer",
+      "type": "doc_section",
+      "name": "The brownie point to volunteer",
+      "file": "docs/TECH_BRIEF.md",
+      "line": 60,
+      "meta": {}
+    },
+    "doc:docs/TECH_BRIEF.md:Likely judge questions (\u2264 20-second answers)": {
+      "id": "doc:docs/TECH_BRIEF.md:Likely judge questions (\u2264 20-second answers)",
+      "type": "doc_section",
+      "name": "Likely judge questions (\u2264 20-second answers)",
+      "file": "docs/TECH_BRIEF.md",
+      "line": 63,
+      "meta": {}
+    },
+    "doc:docs/TECH_BRIEF.md:Where things live (if asked to show code)": {
+      "id": "doc:docs/TECH_BRIEF.md:Where things live (if asked to show code)",
+      "type": "doc_section",
+      "name": "Where things live (if asked to show code)",
+      "file": "docs/TECH_BRIEF.md",
+      "line": 75,
+      "meta": {}
+    },
+    "file:lib/ledger.ts": {
+      "id": "file:lib/ledger.ts",
+      "type": "file",
+      "name": "lib/ledger.ts",
+      "file": "lib/ledger.ts",
+      "line": 1,
+      "meta": {
+        "lines": 34
+      }
+    },
+    "module:fs/promises": {
+      "id": "module:fs/promises",
+      "type": "module",
+      "name": "fs/promises",
+      "file": "lib/ledger.ts",
+      "line": 1,
+      "meta": {}
+    },
+    "module:path": {
+      "id": "module:path",
+      "type": "module",
+      "name": "path",
+      "file": "lib/ledger.ts",
+      "line": 2,
+      "meta": {}
+    },
+    "module:./types": {
+      "id": "module:./types",
+      "type": "module",
+      "name": "./types",
+      "file": "lib/ledger.ts",
+      "line": 3,
+      "meta": {}
+    },
+    "env:VERCEL": {
+      "id": "env:VERCEL",
+      "type": "env",
+      "name": "VERCEL",
+      "file": "lib/ledger.ts",
+      "line": 8,
+      "meta": {}
+    },
+    "func:lib/ledger.ts:writeLedger": {
+      "id": "func:lib/ledger.ts:writeLedger",
+      "type": "function",
+      "name": "writeLedger",
+      "file": "lib/ledger.ts",
+      "line": 10,
+      "meta": {}
+    },
+    "file:lib/llm.ts": {
+      "id": "file:lib/llm.ts",
+      "type": "file",
+      "name": "lib/llm.ts",
+      "file": "lib/llm.ts",
+      "line": 1,
+      "meta": {
+        "lines": 80
+      }
+    },
+    "module:@anthropic-ai/sdk": {
+      "id": "module:@anthropic-ai/sdk",
+      "type": "module",
+      "name": "@anthropic-ai/sdk",
+      "file": "lib/llm.ts",
+      "line": 1,
+      "meta": {}
+    },
+    "module:@anthropic-ai/sdk/helpers/beta/zod": {
+      "id": "module:@anthropic-ai/sdk/helpers/beta/zod",
+      "type": "module",
+      "name": "@anthropic-ai/sdk/helpers/beta/zod",
+      "file": "lib/llm.ts",
+      "line": 2,
+      "meta": {}
+    },
+    "module:zod": {
+      "id": "module:zod",
+      "type": "module",
+      "name": "zod",
+      "file": "lib/llm.ts",
+      "line": 3,
+      "meta": {}
+    },
+    "env:WHYNOW_MODEL_JUDGE": {
+      "id": "env:WHYNOW_MODEL_JUDGE",
+      "type": "env",
+      "name": "WHYNOW_MODEL_JUDGE",
+      "file": "lib/llm.ts",
+      "line": 6,
+      "meta": {}
+    },
+    "env:WHYNOW_MODEL_FAST": {
+      "id": "env:WHYNOW_MODEL_FAST",
+      "type": "env",
+      "name": "WHYNOW_MODEL_FAST",
+      "file": "lib/llm.ts",
+      "line": 7,
+      "meta": {}
+    },
+    "func:lib/llm.ts:client": {
+      "id": "func:lib/llm.ts:client",
+      "type": "function",
+      "name": "client",
+      "file": "lib/llm.ts",
+      "line": 17,
+      "meta": {}
+    },
+    "env:ANTHROPIC_API_KEY": {
+      "id": "env:ANTHROPIC_API_KEY",
+      "type": "env",
+      "name": "ANTHROPIC_API_KEY",
+      "file": "lib/llm.ts",
+      "line": 19,
+      "meta": {}
+    },
+    "env:WHYNOW_ANTHROPIC_BASE_URL": {
+      "id": "env:WHYNOW_ANTHROPIC_BASE_URL",
+      "type": "env",
+      "name": "WHYNOW_ANTHROPIC_BASE_URL",
+      "file": "lib/llm.ts",
+      "line": 25,
+      "meta": {}
+    },
+    "class:lib/llm.ts:BudgetExceeded": {
+      "id": "class:lib/llm.ts:BudgetExceeded",
+      "type": "class",
+      "name": "BudgetExceeded",
+      "file": "lib/llm.ts",
+      "line": 33,
+      "meta": {}
+    },
+    "class:lib/llm.ts:Meter": {
+      "id": "class:lib/llm.ts:Meter",
+      "type": "class",
+      "name": "Meter",
+      "file": "lib/llm.ts",
+      "line": 36,
+      "meta": {}
+    },
+    "class:lib/llm.ts:ModelRefused": {
+      "id": "class:lib/llm.ts:ModelRefused",
+      "type": "class",
+      "name": "ModelRefused",
+      "file": "lib/llm.ts",
+      "line": 52,
+      "meta": {}
+    },
+    "func:lib/llm.ts:structured": {
+      "id": "func:lib/llm.ts:structured",
+      "type": "function",
+      "name": "structured",
+      "file": "lib/llm.ts",
+      "line": 55,
+      "meta": {}
+    },
+    "file:lib/pipeline.ts": {
+      "id": "file:lib/pipeline.ts",
+      "type": "file",
+      "name": "lib/pipeline.ts",
+      "file": "lib/pipeline.ts",
+      "line": 1,
+      "meta": {
+        "lines": 562
+      }
+    },
+    "module:./llm": {
+      "id": "module:./llm",
+      "type": "module",
+      "name": "./llm",
+      "file": "lib/pipeline.ts",
+      "line": 2,
+      "meta": {}
+    },
+    "module:./sources": {
+      "id": "module:./sources",
+      "type": "module",
+      "name": "./sources",
+      "file": "lib/pipeline.ts",
+      "line": 3,
+      "meta": {}
+    },
+    "module:./score": {
+      "id": "module:./score",
+      "type": "module",
+      "name": "./score",
+      "file": "lib/pipeline.ts",
+      "line": 4,
+      "meta": {}
+    },
+    "env:WHYNOW_MAX_USD_PER_RUN": {
+      "id": "env:WHYNOW_MAX_USD_PER_RUN",
+      "type": "env",
+      "name": "WHYNOW_MAX_USD_PER_RUN",
+      "file": "lib/pipeline.ts",
+      "line": 14,
+      "meta": {}
+    },
+    "func:lib/pipeline.ts:isUrl": {
+      "id": "func:lib/pipeline.ts:isUrl",
+      "type": "function",
+      "name": "isUrl",
+      "file": "lib/pipeline.ts",
+      "line": 20,
+      "meta": {}
+    },
+    "func:lib/pipeline.ts:guardInput": {
+      "id": "func:lib/pipeline.ts:guardInput",
+      "type": "function",
+      "name": "guardInput",
+      "file": "lib/pipeline.ts",
+      "line": 24,
+      "meta": {}
+    },
+    "func:lib/pipeline.ts:buildPlan": {
+      "id": "func:lib/pipeline.ts:buildPlan",
+      "type": "function",
+      "name": "buildPlan",
+      "file": "lib/pipeline.ts",
+      "line": 53,
+      "meta": {}
+    },
+    "func:lib/pipeline.ts:harvest": {
+      "id": "func:lib/pipeline.ts:harvest",
+      "type": "function",
+      "name": "harvest",
+      "file": "lib/pipeline.ts",
+      "line": 97,
+      "meta": {}
+    },
+    "func:lib/pipeline.ts:norm": {
+      "id": "func:lib/pipeline.ts:norm",
+      "type": "function",
+      "name": "norm",
+      "file": "lib/pipeline.ts",
+      "line": 134,
+      "meta": {}
+    },
+    "func:lib/pipeline.ts:companyKey": {
+      "id": "func:lib/pipeline.ts:companyKey",
+      "type": "function",
+      "name": "companyKey",
+      "file": "lib/pipeline.ts",
+      "line": 138,
+      "meta": {}
+    },
+    "func:lib/pipeline.ts:extract": {
+      "id": "func:lib/pipeline.ts:extract",
+      "type": "function",
+      "name": "extract",
+      "file": "lib/pipeline.ts",
+      "line": 146,
+      "meta": {}
+    },
+    "func:lib/pipeline.ts:signalsBlock": {
+      "id": "func:lib/pipeline.ts:signalsBlock",
+      "type": "function",
+      "name": "signalsBlock",
+      "file": "lib/pipeline.ts",
+      "line": 222,
+      "meta": {}
+    },
+    "func:lib/pipeline.ts:judge": {
+      "id": "func:lib/pipeline.ts:judge",
+      "type": "function",
+      "name": "judge",
+      "file": "lib/pipeline.ts",
+      "line": 228,
+      "meta": {}
+    },
+    "func:lib/pipeline.ts:check": {
+      "id": "func:lib/pipeline.ts:check",
+      "type": "function",
+      "name": "check",
+      "file": "lib/pipeline.ts",
+      "line": 287,
+      "meta": {}
+    },
+    "func:lib/pipeline.ts:roleKeywords": {
+      "id": "func:lib/pipeline.ts:roleKeywords",
+      "type": "function",
+      "name": "roleKeywords",
+      "file": "lib/pipeline.ts",
+      "line": 316,
+      "meta": {}
+    },
+    "func:lib/pipeline.ts:confirmHiring": {
+      "id": "func:lib/pipeline.ts:confirmHiring",
+      "type": "function",
+      "name": "confirmHiring",
+      "file": "lib/pipeline.ts",
+      "line": 324,
+      "meta": {}
+    },
+    "func:lib/pipeline.ts:pool": {
+      "id": "func:lib/pipeline.ts:pool",
+      "type": "function",
+      "name": "pool",
+      "file": "lib/pipeline.ts",
+      "line": 364,
+      "meta": {}
+    },
+    "func:lib/pipeline.ts:runPipeline": {
+      "id": "func:lib/pipeline.ts:runPipeline",
+      "type": "function",
+      "name": "runPipeline",
+      "file": "lib/pipeline.ts",
+      "line": 378,
+      "meta": {}
+    },
+    "file:lib/score.ts": {
+      "id": "file:lib/score.ts",
+      "type": "file",
+      "name": "lib/score.ts",
+      "file": "lib/score.ts",
+      "line": 1,
+      "meta": {
+        "lines": 46
+      }
+    },
+    "func:lib/score.ts:decay": {
+      "id": "func:lib/score.ts:decay",
+      "type": "function",
+      "name": "decay",
+      "file": "lib/score.ts",
+      "line": 6,
+      "meta": {}
+    },
+    "func:lib/score.ts:signalPoints": {
+      "id": "func:lib/score.ts:signalPoints",
+      "type": "function",
+      "name": "signalPoints",
+      "file": "lib/score.ts",
+      "line": 10,
+      "meta": {}
+    },
+    "func:lib/score.ts:scoreLead": {
+      "id": "func:lib/score.ts:scoreLead",
+      "type": "function",
+      "name": "scoreLead",
+      "file": "lib/score.ts",
+      "line": 24,
+      "meta": {}
+    },
+    "func:lib/score.ts:confidenceOf": {
+      "id": "func:lib/score.ts:confidenceOf",
+      "type": "function",
+      "name": "confidenceOf",
+      "file": "lib/score.ts",
+      "line": 36,
+      "meta": {}
+    },
+    "file:lib/sources.ts": {
+      "id": "file:lib/sources.ts",
+      "type": "file",
+      "name": "lib/sources.ts",
+      "file": "lib/sources.ts",
+      "line": 1,
+      "meta": {
+        "lines": 200
+      }
+    },
+    "module:fast-xml-parser": {
+      "id": "module:fast-xml-parser",
+      "type": "module",
+      "name": "fast-xml-parser",
+      "file": "lib/sources.ts",
+      "line": 1,
+      "meta": {}
+    },
+    "func:lib/sources.ts:cleanHtml": {
+      "id": "func:lib/sources.ts:cleanHtml",
+      "type": "function",
+      "name": "cleanHtml",
+      "file": "lib/sources.ts",
+      "line": 7,
+      "meta": {}
+    },
+    "func:lib/sources.ts:fetchWithTimeout": {
+      "id": "func:lib/sources.ts:fetchWithTimeout",
+      "type": "function",
+      "name": "fetchWithTimeout",
+      "file": "lib/sources.ts",
+      "line": 23,
+      "meta": {}
+    },
+    "func:lib/sources.ts:withRetry": {
+      "id": "func:lib/sources.ts:withRetry",
+      "type": "function",
+      "name": "withRetry",
+      "file": "lib/sources.ts",
+      "line": 34,
+      "meta": {}
+    },
+    "func:lib/sources.ts:fetchPageText": {
+      "id": "func:lib/sources.ts:fetchPageText",
+      "type": "function",
+      "name": "fetchPageText",
+      "file": "lib/sources.ts",
+      "line": 47,
+      "meta": {}
+    },
+    "func:lib/sources.ts:googleNews": {
+      "id": "func:lib/sources.ts:googleNews",
+      "type": "function",
+      "name": "googleNews",
+      "file": "lib/sources.ts",
+      "line": 62,
+      "meta": {}
+    },
+    "func:lib/sources.ts:hackerNews": {
+      "id": "func:lib/sources.ts:hackerNews",
+      "type": "function",
+      "name": "hackerNews",
+      "file": "lib/sources.ts",
+      "line": 91,
+      "meta": {}
+    },
+    "func:lib/sources.ts:checkLink": {
+      "id": "func:lib/sources.ts:checkLink",
+      "type": "function",
+      "name": "checkLink",
+      "file": "lib/sources.ts",
+      "line": 115,
+      "meta": {}
+    },
+    "func:lib/sources.ts:slugsFor": {
+      "id": "func:lib/sources.ts:slugsFor",
+      "type": "function",
+      "name": "slugsFor",
+      "file": "lib/sources.ts",
+      "line": 138,
+      "meta": {}
+    },
+    "func:lib/sources.ts:getJson": {
+      "id": "func:lib/sources.ts:getJson",
+      "type": "function",
+      "name": "getJson",
+      "file": "lib/sources.ts",
+      "line": 147,
+      "meta": {}
+    },
+    "func:lib/sources.ts:boardsForSlug": {
+      "id": "func:lib/sources.ts:boardsForSlug",
+      "type": "function",
+      "name": "boardsForSlug",
+      "file": "lib/sources.ts",
+      "line": 157,
+      "meta": {}
+    },
+    "func:lib/sources.ts:norm": {
+      "id": "func:lib/sources.ts:norm",
+      "type": "function",
+      "name": "norm",
+      "file": "lib/sources.ts",
+      "line": 158,
+      "meta": {}
+    },
+    "func:lib/sources.ts:careersBoard": {
+      "id": "func:lib/sources.ts:careersBoard",
+      "type": "function",
+      "name": "careersBoard",
+      "file": "lib/sources.ts",
+      "line": 189,
+      "meta": {}
+    },
+    "file:lib/types.ts": {
+      "id": "file:lib/types.ts",
+      "type": "file",
+      "name": "lib/types.ts",
+      "file": "lib/types.ts",
+      "line": 1,
+      "meta": {
+        "lines": 142
+      }
+    }
+  },
+  "edges": [
+    {
+      "source": "file:AGENTS.md",
+      "target": "doc:AGENTS.md:This is NOT the Next.js you know",
+      "type": "DEFINES",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "source": "file:AGENTS.md",
+      "target": "doc:AGENTS.md:Next.js upgrade reminders",
+      "type": "DEFINES",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "source": "file:CLAUDE.md",
+      "target": "doc:CLAUDE.md:Why-Now Engine \u2014 build spec (Mesa GTM Buildathon, PS3 \u00b7 SBL.",
+      "type": "DEFINES",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "source": "file:CLAUDE.md",
+      "target": "doc:CLAUDE.md:The brief (PS3, SBL.so)",
+      "type": "DEFINES",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "source": "file:CLAUDE.md",
+      "target": "doc:CLAUDE.md:Outcome requirement (L1 \u2014 write the outcome before the promp",
+      "type": "DEFINES",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "source": "file:CLAUDE.md",
+      "target": "doc:CLAUDE.md:Five pre-build decisions (L1/L4)",
+      "type": "DEFINES",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "source": "file:CLAUDE.md",
+      "target": "doc:CLAUDE.md:Architecture decision (L6: \"Most problems are pipelines. Bui",
+      "type": "DEFINES",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "source": "file:CLAUDE.md",
+      "target": "doc:CLAUDE.md:Components map (L4/L8 format: Actor \u00d7 Trigger/Input/Context/",
+      "type": "DEFINES",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "source": "file:CLAUDE.md",
+      "target": "doc:CLAUDE.md:State object (L6 \u2014 schema fixed before the run)",
+      "type": "DEFINES",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "source": "file:CLAUDE.md",
+      "target": "doc:CLAUDE.md:Evidence map (L4 \u2014 \"enough\" is defined by the decision)",
+      "type": "DEFINES",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "source": "file:CLAUDE.md",
+      "target": "doc:CLAUDE.md:Scoring (deterministic code, so \"run it twice \u2192 same verdict",
+      "type": "DEFINES",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "source": "file:CLAUDE.md",
+      "target": "doc:CLAUDE.md:Maker\u2013checker + human in the loop",
+      "type": "DEFINES",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "source": "file:CLAUDE.md",
+      "target": "doc:CLAUDE.md:Tools \u2014 four golden rules (L6: what it does / when to use / ",
+      "type": "DEFINES",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "source": "file:CLAUDE.md",
+      "target": "doc:CLAUDE.md:Retry table (L6 two-question grid)",
+      "type": "DEFINES",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "source": "file:CLAUDE.md",
+      "target": "doc:CLAUDE.md:Guardrails (the bouncer)",
+      "type": "DEFINES",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "source": "file:CLAUDE.md",
+      "target": "doc:CLAUDE.md:Evals (L7) \u2014 kill criteria first",
+      "type": "DEFINES",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "source": "file:CLAUDE.md",
+      "target": "doc:CLAUDE.md:Production (L8 five questions) + Rent/Own (L10)",
+      "type": "DEFINES",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "source": "file:CLAUDE.md",
+      "target": "doc:CLAUDE.md:Build order (ship the loop before the extras)",
+      "type": "DEFINES",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "source": "file:CLAUDE.md",
+      "target": "doc:CLAUDE.md:Repo notes for Claude Code",
+      "type": "DEFINES",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "source": "file:CLAUDE.md",
+      "target": "doc:CLAUDE.md:Skill-pack upgrades (added after build v1)",
+      "type": "DEFINES",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "source": "file:README.md",
+      "target": "doc:README.md:Why-Now Engine",
+      "type": "DEFINES",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "source": "file:README.md",
+      "target": "doc:README.md:Run it locally",
+      "type": "DEFINES",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "source": "file:README.md",
+      "target": "doc:README.md:How it works",
+      "type": "DEFINES",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "source": "file:README.md",
+      "target": "doc:README.md:Guardrails",
+      "type": "DEFINES",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "source": "file:eslint.config.mjs",
+      "target": "module:eslint/config",
+      "type": "IMPORTS",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "source": "file:eslint.config.mjs",
+      "target": "module:eslint-config-next/core-web-vitals",
+      "type": "IMPORTS",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "source": "file:eslint.config.mjs",
+      "target": "module:eslint-config-next/typescript",
+      "type": "IMPORTS",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "source": "file:next.config.ts",
+      "target": "module:next",
+      "type": "IMPORTS",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "source": "file:app/layout.tsx",
+      "target": "module:next",
+      "type": "IMPORTS",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "source": "file:app/layout.tsx",
+      "target": "module:next/font/google",
+      "type": "IMPORTS",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "source": "file:app/layout.tsx",
+      "target": "func:app/layout.tsx:RootLayout",
+      "type": "DEFINES",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "source": "file:app/page.tsx",
+      "target": "module:react",
+      "type": "IMPORTS",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "source": "file:app/page.tsx",
+      "target": "module:@/lib/score",
+      "type": "IMPORTS",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "source": "file:app/page.tsx",
+      "target": "module:@/lib/types",
+      "type": "IMPORTS",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "source": "file:app/page.tsx",
+      "target": "func:app/page.tsx:Badge",
+      "type": "DEFINES",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "source": "file:app/page.tsx",
+      "target": "func:app/page.tsx:fmtDate",
+      "type": "DEFINES",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "source": "file:app/page.tsx",
+      "target": "func:app/page.tsx:Home",
+      "type": "DEFINES",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "source": "file:app/page.tsx",
+      "target": "func:app/page.tsx:makePlan",
+      "type": "DEFINES",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "source": "file:app/page.tsx",
+      "target": "func:app/page.tsx:run",
+      "type": "DEFINES",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "source": "file:app/page.tsx",
+      "target": "func:app/page.tsx:updateTrigger",
+      "type": "DEFINES",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "source": "file:app/page.tsx",
+      "target": "func:app/page.tsx:exportCsv",
+      "type": "DEFINES",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "source": "file:app/page.tsx",
+      "target": "env:NEXT_PUBLIC_MAX_USD",
+      "type": "READS_ENV",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "source": "file:app/page.tsx",
+      "target": "func:app/page.tsx:LeadCard",
+      "type": "DEFINES",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "source": "file:app/api/plan/route.ts",
+      "target": "module:next/server",
+      "type": "IMPORTS",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "source": "file:app/api/plan/route.ts",
+      "target": "module:@/lib/pipeline",
+      "type": "IMPORTS",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "source": "file:app/api/plan/route.ts",
+      "target": "module:@/lib/llm",
+      "type": "IMPORTS",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "source": "file:app/api/plan/route.ts",
+      "target": "func:app/api/plan/route.ts:POST",
+      "type": "DEFINES",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "source": "file:app/api/plan/route.ts",
+      "target": "route:POST /app/api/plan/route.ts",
+      "type": "EXPOSES_ROUTE",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "source": "file:app/api/run/route.ts",
+      "target": "module:@/lib/pipeline",
+      "type": "IMPORTS",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "source": "file:app/api/run/route.ts",
+      "target": "module:@/lib/ledger",
+      "type": "IMPORTS",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "source": "file:app/api/run/route.ts",
+      "target": "module:@/lib/types",
+      "type": "IMPORTS",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "source": "file:app/api/run/route.ts",
+      "target": "func:app/api/run/route.ts:POST",
+      "type": "DEFINES",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "source": "file:app/api/run/route.ts",
+      "target": "func:app/api/run/route.ts:emit",
+      "type": "DEFINES",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "source": "file:app/api/run/route.ts",
+      "target": "route:POST /app/api/run/route.ts",
+      "type": "EXPOSES_ROUTE",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "source": "file:docs/TECH_BRIEF.md",
+      "target": "doc:docs/TECH_BRIEF.md:Why-Now Engine: what we built (read this before judging)",
+      "type": "DEFINES",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "source": "file:docs/TECH_BRIEF.md",
+      "target": "doc:docs/TECH_BRIEF.md:The flow in 8 steps (say it in this order)",
+      "type": "DEFINES",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "source": "file:docs/TECH_BRIEF.md",
+      "target": "doc:docs/TECH_BRIEF.md:The scoring formula (point at the screen)",
+      "type": "DEFINES",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "source": "file:docs/TECH_BRIEF.md",
+      "target": "doc:docs/TECH_BRIEF.md:Why it can't make things up",
+      "type": "DEFINES",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "source": "file:docs/TECH_BRIEF.md",
+      "target": "doc:docs/TECH_BRIEF.md:The 3 places a human is in charge",
+      "type": "DEFINES",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "source": "file:docs/TECH_BRIEF.md",
+      "target": "doc:docs/TECH_BRIEF.md:Limits we say out loud (say them before the judges find them",
+      "type": "DEFINES",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "source": "file:docs/TECH_BRIEF.md",
+      "target": "doc:docs/TECH_BRIEF.md:Borrowed from our GTM skill pack (say this if asked \"what's ",
+      "type": "DEFINES",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "source": "file:docs/TECH_BRIEF.md",
+      "target": "doc:docs/TECH_BRIEF.md:The brownie point to volunteer",
+      "type": "DEFINES",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "source": "file:docs/TECH_BRIEF.md",
+      "target": "doc:docs/TECH_BRIEF.md:Likely judge questions (\u2264 20-second answers)",
+      "type": "DEFINES",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "source": "file:docs/TECH_BRIEF.md",
+      "target": "doc:docs/TECH_BRIEF.md:Where things live (if asked to show code)",
+      "type": "DEFINES",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "source": "file:lib/ledger.ts",
+      "target": "module:fs/promises",
+      "type": "IMPORTS",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "source": "file:lib/ledger.ts",
+      "target": "module:path",
+      "type": "IMPORTS",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "source": "file:lib/ledger.ts",
+      "target": "module:./types",
+      "type": "IMPORTS",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "source": "file:lib/ledger.ts",
+      "target": "env:VERCEL",
+      "type": "READS_ENV",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "source": "file:lib/ledger.ts",
+      "target": "func:lib/ledger.ts:writeLedger",
+      "type": "DEFINES",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "source": "file:lib/llm.ts",
+      "target": "module:@anthropic-ai/sdk",
+      "type": "IMPORTS",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "source": "file:lib/llm.ts",
+      "target": "module:@anthropic-ai/sdk/helpers/beta/zod",
+      "type": "IMPORTS",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "source": "file:lib/llm.ts",
+      "target": "module:zod",
+      "type": "IMPORTS",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "source": "file:lib/llm.ts",
+      "target": "env:WHYNOW_MODEL_JUDGE",
+      "type": "READS_ENV",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "source": "file:lib/llm.ts",
+      "target": "env:WHYNOW_MODEL_FAST",
+      "type": "READS_ENV",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "source": "file:lib/llm.ts",
+      "target": "func:lib/llm.ts:client",
+      "type": "DEFINES",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "source": "file:lib/llm.ts",
+      "target": "env:ANTHROPIC_API_KEY",
+      "type": "READS_ENV",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "source": "file:lib/llm.ts",
+      "target": "env:WHYNOW_ANTHROPIC_BASE_URL",
+      "type": "READS_ENV",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "source": "file:lib/llm.ts",
+      "target": "class:lib/llm.ts:BudgetExceeded",
+      "type": "DEFINES",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "source": "file:lib/llm.ts",
+      "target": "class:lib/llm.ts:Meter",
+      "type": "DEFINES",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "source": "file:lib/llm.ts",
+      "target": "class:lib/llm.ts:ModelRefused",
+      "type": "DEFINES",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "source": "file:lib/llm.ts",
+      "target": "func:lib/llm.ts:structured",
+      "type": "DEFINES",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "source": "file:lib/pipeline.ts",
+      "target": "module:zod",
+      "type": "IMPORTS",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "source": "file:lib/pipeline.ts",
+      "target": "module:./llm",
+      "type": "IMPORTS",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "source": "file:lib/pipeline.ts",
+      "target": "module:./sources",
+      "type": "IMPORTS",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "source": "file:lib/pipeline.ts",
+      "target": "module:./score",
+      "type": "IMPORTS",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "source": "file:lib/pipeline.ts",
+      "target": "module:./types",
+      "type": "IMPORTS",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "source": "file:lib/pipeline.ts",
+      "target": "env:WHYNOW_MAX_USD_PER_RUN",
+      "type": "READS_ENV",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "source": "file:lib/pipeline.ts",
+      "target": "func:lib/pipeline.ts:isUrl",
+      "type": "DEFINES",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "source": "file:lib/pipeline.ts",
+      "target": "func:lib/pipeline.ts:guardInput",
+      "type": "DEFINES",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "source": "file:lib/pipeline.ts",
+      "target": "func:lib/pipeline.ts:buildPlan",
+      "type": "DEFINES",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "source": "file:lib/pipeline.ts",
+      "target": "func:lib/pipeline.ts:harvest",
+      "type": "DEFINES",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "source": "file:lib/pipeline.ts",
+      "target": "func:lib/pipeline.ts:norm",
+      "type": "DEFINES",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "source": "file:lib/pipeline.ts",
+      "target": "func:lib/pipeline.ts:companyKey",
+      "type": "DEFINES",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "source": "file:lib/pipeline.ts",
+      "target": "func:lib/pipeline.ts:extract",
+      "type": "DEFINES",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "source": "file:lib/pipeline.ts",
+      "target": "func:lib/pipeline.ts:signalsBlock",
+      "type": "DEFINES",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "source": "file:lib/pipeline.ts",
+      "target": "func:lib/pipeline.ts:judge",
+      "type": "DEFINES",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "source": "file:lib/pipeline.ts",
+      "target": "func:lib/pipeline.ts:check",
+      "type": "DEFINES",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "source": "file:lib/pipeline.ts",
+      "target": "func:lib/pipeline.ts:roleKeywords",
+      "type": "DEFINES",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "source": "file:lib/pipeline.ts",
+      "target": "func:lib/pipeline.ts:confirmHiring",
+      "type": "DEFINES",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "source": "file:lib/pipeline.ts",
+      "target": "func:lib/pipeline.ts:pool",
+      "type": "DEFINES",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "source": "file:lib/pipeline.ts",
+      "target": "func:lib/pipeline.ts:runPipeline",
+      "type": "DEFINES",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "source": "file:lib/score.ts",
+      "target": "module:./types",
+      "type": "IMPORTS",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "source": "file:lib/score.ts",
+      "target": "func:lib/score.ts:decay",
+      "type": "DEFINES",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "source": "file:lib/score.ts",
+      "target": "func:lib/score.ts:signalPoints",
+      "type": "DEFINES",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "source": "file:lib/score.ts",
+      "target": "func:lib/score.ts:scoreLead",
+      "type": "DEFINES",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "source": "file:lib/score.ts",
+      "target": "func:lib/score.ts:confidenceOf",
+      "type": "DEFINES",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "source": "file:lib/sources.ts",
+      "target": "module:fast-xml-parser",
+      "type": "IMPORTS",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "source": "file:lib/sources.ts",
+      "target": "module:./types",
+      "type": "IMPORTS",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "source": "file:lib/sources.ts",
+      "target": "func:lib/sources.ts:cleanHtml",
+      "type": "DEFINES",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "source": "file:lib/sources.ts",
+      "target": "func:lib/sources.ts:fetchWithTimeout",
+      "type": "DEFINES",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "source": "file:lib/sources.ts",
+      "target": "func:lib/sources.ts:withRetry",
+      "type": "DEFINES",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "source": "file:lib/sources.ts",
+      "target": "func:lib/sources.ts:fetchPageText",
+      "type": "DEFINES",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "source": "file:lib/sources.ts",
+      "target": "func:lib/sources.ts:googleNews",
+      "type": "DEFINES",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "source": "file:lib/sources.ts",
+      "target": "func:lib/sources.ts:hackerNews",
+      "type": "DEFINES",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "source": "file:lib/sources.ts",
+      "target": "func:lib/sources.ts:checkLink",
+      "type": "DEFINES",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "source": "file:lib/sources.ts",
+      "target": "func:lib/sources.ts:slugsFor",
+      "type": "DEFINES",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "source": "file:lib/sources.ts",
+      "target": "func:lib/sources.ts:getJson",
+      "type": "DEFINES",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "source": "file:lib/sources.ts",
+      "target": "func:lib/sources.ts:boardsForSlug",
+      "type": "DEFINES",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "source": "file:lib/sources.ts",
+      "target": "func:lib/sources.ts:norm",
+      "type": "DEFINES",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "source": "file:lib/sources.ts",
+      "target": "func:lib/sources.ts:careersBoard",
+      "type": "DEFINES",
+      "confidence": "EXTRACTED"
+    }
+  ]
+}
