@@ -1,36 +1,26 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Why-Now Engine
 
-## Getting Started
+**Job titles tell you who *could* buy. Signals tell you who needs it *now*, with receipts.**
 
-First, run the development server:
+Built for the Mesa GTM Buildathon (PS3 · SBL.so: *Identifying customers before they start looking for a solution*).
+
+Give it a B2B SaaS product (URL or description) and an ICP. It returns companies ranked by likelihood to buy in the next 30 days (**a prediction, never a fact**). Every lead comes with dated public signals, source links, quotes verified against the source in code, an evidence trail behind the score, a suggested buyer role, and an outreach draft for human review. Nothing is ever sent.
+
+## Run it locally
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+cp .env.example .env.local   # then add your ANTHROPIC_API_KEY
+npm run dev                  # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## How it works
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Input guard → understand the product → **trigger map (human approves)** → harvest Google News + Hacker News → extract events, **verify quote + date in code** → dedupe + disqualifiers → **careers-board hiring check** (Greenhouse/Lever/Ashby public APIs) → qualify the top 8 (evidence loop, max 2 extra fetches) → skeptic checker → deterministic score → **Ranked / Review / Rejected** + prediction ledger + cost meter.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- Full spec: [`CLAUDE.md`](CLAUDE.md)
+- Plain-English brief + judge Q&A: [`docs/TECH_BRIEF.md`](docs/TECH_BRIEF.md)
 
-## Learn More
+## Guardrails
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Public/authorised data only (no LinkedIn, no logins, no review scraping) · the model never writes a URL or a date · a dead link or an unverifiable quote never reaches the screen · company-level data only, roles not people · $1.50 per-run kill switch · never pads the list to 5.
