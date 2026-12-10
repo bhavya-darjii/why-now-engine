@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { MODEL_FAST, MODEL_JUDGE, Meter, structured, BudgetExceeded } from "./llm";
-import { checkLink, fetchPageText, googleNews, hackerNews } from "./sources";
+import { careersBoard, checkLink, fetchPageText, googleNews, hackerNews } from "./sources";
 import { confidenceOf, RANK_THRESHOLD, scoreLead } from "./score";
 import type { Lead, Plan, RunEvent, RunInput, RunResult, Signal, SignalType, SourceRecord, Trigger } from "./types";
 import { SIGNAL_TYPES } from "./types";
@@ -260,7 +260,7 @@ async function judge(lead: Lead, plan: Plan, icp: string, windowDays: number, me
       what_they_do: j.what_they_do,
       icp_fit: Math.max(0, Math.min(1, j.icp_fit)),
       icp_evidence: j.icp_evidence,
-      assumptions: j.assumptions,
+      assumptions: [...lead.assumptions.filter((a) => a.startsWith("Careers board")), ...j.assumptions],
       why_now: j.why_now,
       why_fit: j.why_fit,
       outreach_angle: j.outreach_angle,
@@ -308,6 +308,56 @@ async function check(lead: Lead, plan: Plan, icp: string, meter: Meter) {
     ].join("\n\n"),
   });
   lead.checker = { model: MODEL_FAST, same_family_as_maker: true, objections: c.objections, verdict: c.verdict };
+}
+
+// ================= S5a: first-party hiring confirmation (free public careers boards) =================
+const STOP = new Set(["hiring", "hires", "hire", "jobs", "job", "role", "roles", "team", "first", "new", "their", "with", "for", "and", "the", "company", "companies", "startup", "startups", "head", "lead"]);
+
+function roleKeywords(plan: Plan): string[] {
+  const words = plan.triggers
+    .filter((t) => t.enabled && t.signal_type === "hiring")
+    .flatMap((t) => `${t.event} ${t.news_query}`.toLowerCase().split(/[^a-z]+/))
+    .filter((w) => w.length >= 4 && !STOP.has(w));
+  return [...new Set(words.map((w) => w.slice(0, 5)))]; // crude stem: "representatives" ~ "representative"
+}
+
+async function confirmHiring(lead: Lead, plan: Plan, windowDays: number, emit: (e: RunEvent) => void): Promise<string> {
+  const hiring = plan.triggers.find((t) => t.enabled && t.signal_type === "hiring");
+  const keys = roleKeywords(plan);
+  if (!hiring || !keys.length) return "skipped";
+  const board = await careersBoard(lead.company);
+  if (!board) return "no_board";
+  const now = Date.now();
+  const matches = board.jobs
+    .filter((j) => {
+      const title = j.title.toLowerCase();
+      return title.split(/[^a-z]+/).some((w) => w.length >= 4 && keys.includes(w.slice(0, 5)));
+    })
+    .filter((j) => (now - Date.parse(j.published_at)) / 86400000 <= windowDays)
+    .sort((a, b) => Date.parse(b.published_at) - Date.parse(a.published_at));
+  if (!matches.length) return "board_no_match";
+  for (const j of matches.slice(0, 2)) {
+    if (lead.signals.some((s) => s.url === j.url)) continue;
+    lead.signals.push({
+      trigger_id: hiring.id,
+      type: "hiring",
+      event_summary: `Open role on ${lead.company}'s own ${board.provider} careers board: ${j.title}${matches.length > 2 ? ` (${matches.length} matching roles open)` : ""}`,
+      quote: j.title,
+      quote_found: true, // the quote IS the job title field returned by the board's API
+      url: j.url,
+      published_at: j.published_at,
+      age_days: Math.round((now - Date.parse(j.published_at)) / 86400000),
+      source: "careers_board",
+      publisher: `${board.provider} careers board${board.name_verified ? "" : " (matched by company name)"}`,
+      relevance: 0.8,
+      strength: hiring.strength,
+      half_life_days: hiring.half_life_days,
+      link_status: "unchecked",
+    });
+  }
+  if (!board.name_verified) lead.assumptions.push(`Careers board found at ${board.board_url} is assumed to belong to ${lead.company} (matched by name only).`);
+  emit({ type: "stage", stage: "evidence", msg: `${lead.company}: ${matches.length} matching open role(s) on their ${board.provider} board` });
+  return "confirmed";
 }
 
 // ================= orchestrator =================
@@ -412,6 +462,14 @@ export async function runPipeline(input: RunInput, emit: (e: RunEvent) => void):
     const toJudge = withVerified.filter((l) => l.anti_signals.length === 0).slice(0, CAPS.maxCandidatesJudged);
     for (const l of withVerified) if (l.anti_signals.length) l.reasons.push(`Anti-signal: ${l.anti_signals[0].event} ("${l.anti_signals[0].quote}")`);
     for (const l of withVerified.filter((l) => !l.anti_signals.length).slice(CAPS.maxCandidatesJudged)) l.reasons.push("Below the judgment cut (weaker signals than the top candidates)");
+
+    // S5a: confirm hiring on the company's own careers board (free, no key, first-party source)
+    if (roleKeywords(plan).length && toJudge.length) {
+      emit({ type: "stage", stage: "evidence", msg: `Checking ${toJudge.length} companies' public careers boards (Greenhouse / Lever / Ashby) for matching open roles` });
+      const outcomes = await pool(toJudge, 4, (l) => confirmHiring(l, plan, windowDays, emit).catch(() => "error"));
+      const confirmed = outcomes.filter((o) => o === "confirmed").length;
+      status.careers_boards = `ok (${confirmed}/${toJudge.length} confirmed)`;
+    }
 
     // S5 + S7
     emit({ type: "stage", stage: "judge", msg: `Qualifying the top ${toJudge.length} candidates (maker) and attacking each verdict (checker)` });

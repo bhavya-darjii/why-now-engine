@@ -55,7 +55,7 @@ export interface Plan {
 // it points at a record by index, and code attaches the URL and date from the record.
 export interface SourceRecord {
   id: string;
-  source: "google_news" | "hacker_news";
+  source: "google_news" | "hacker_news" | "careers_board";
   publisher: string;
   title: string;
   text: string;

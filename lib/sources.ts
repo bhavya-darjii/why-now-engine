@@ -120,3 +120,80 @@ export async function checkLink(url: string): Promise<"ok" | "dead" | "timeout">
     return "timeout";
   }
 }
+
+// ---------------------------------------------------------------------------------------------
+// careersBoard(company)
+// What it does: looks up the company's PUBLIC job board on Greenhouse, Lever or Ashby (free, no key,
+//   published by the company itself for job aggregators) and returns its open roles with dates.
+// When to use: to CONFIRM a hiring signal for a company we already found (a second, first-party source).
+// When NOT to use: for discovery (each board is one company), or for LinkedIn / any login-walled site.
+// Returns: { provider, board_url, name_verified, jobs[] } or null if no board is found.
+export type CareersBoard = {
+  provider: "Greenhouse" | "Lever" | "Ashby";
+  board_url: string;
+  name_verified: boolean; // Greenhouse returns the company name; Lever/Ashby are matched by slug only
+  jobs: { title: string; url: string; published_at: string }[];
+};
+
+function slugsFor(company: string): string[] {
+  const base = company.toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9 ]/g, "").trim();
+  const words = base.split(/\s+/).filter(Boolean);
+  const out = new Set([words.join(""), words.join("-")]);
+  const core = words.filter((w) => !["inc", "ltd", "llc", "pvt", "private", "limited", "technologies", "technology", "labs", "hq"].includes(w));
+  if (core.length) out.add(core.join(""));
+  return [...out].filter((s) => s.length >= 3);
+}
+
+async function getJson(url: string): Promise<unknown | null> {
+  try {
+    const res = await fetchWithTimeout(url, 7000);
+    if (!res.ok) return null;
+    return await res.json();
+  } catch {
+    return null;
+  }
+}
+
+async function boardsForSlug(slug: string, company: string): Promise<CareersBoard[]> {
+  const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, "");
+  const [gh, meta, lv, ab] = (await Promise.all([
+    getJson(`https://boards-api.greenhouse.io/v1/boards/${slug}/jobs`),
+    getJson(`https://boards-api.greenhouse.io/v1/boards/${slug}`),
+    getJson(`https://api.lever.co/v0/postings/${slug}?mode=json`),
+    getJson(`https://api.ashbyhq.com/posting-api/job-board/${slug}`),
+  ])) as [
+    { jobs?: { title: string; absolute_url: string; first_published?: string; updated_at: string }[] } | null,
+    { name?: string } | null,
+    { text: string; hostedUrl: string; createdAt: number }[] | null,
+    { jobs?: { title: string; jobUrl: string; publishedAt: string }[] } | null,
+  ];
+  const out: CareersBoard[] = [];
+  if (gh?.jobs?.length) {
+    const name = norm(meta?.name ?? "");
+    out.push({
+      provider: "Greenhouse",
+      board_url: `https://boards.greenhouse.io/${slug}`,
+      name_verified: !!name && (name.includes(norm(company)) || norm(company).includes(name)),
+      jobs: gh.jobs.map((j) => ({ title: j.title.trim(), url: j.absolute_url, published_at: new Date(j.first_published ?? j.updated_at).toISOString() })),
+    });
+  }
+  if (Array.isArray(lv) && lv.length) {
+    out.push({ provider: "Lever", board_url: `https://jobs.lever.co/${slug}`, name_verified: false, jobs: lv.map((j) => ({ title: j.text.trim(), url: j.hostedUrl, published_at: new Date(j.createdAt).toISOString() })) });
+  }
+  if (ab?.jobs?.length) {
+    out.push({ provider: "Ashby", board_url: `https://jobs.ashbyhq.com/${slug}`, name_verified: false, jobs: ab.jobs.map((j) => ({ title: j.title.trim(), url: j.jobUrl, published_at: new Date(j.publishedAt).toISOString() })) });
+  }
+  return out;
+}
+
+export async function careersBoard(company: string): Promise<CareersBoard | null> {
+  // All three providers in parallel; a company can have a stale board on one and its live board on
+  // another, so keep the board with the most open roles. Job titles prefixed "Copy of" are template junk.
+  for (const slug of slugsFor(company)) {
+    const boards = await boardsForSlug(slug, company);
+    for (const b of boards) b.jobs = b.jobs.filter((j) => !/^copy of /i.test(j.title));
+    const best = boards.filter((b) => b.jobs.length).sort((a, b) => b.jobs.length - a.jobs.length)[0];
+    if (best) return best;
+  }
+  return null;
+}
