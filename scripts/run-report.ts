@@ -251,16 +251,16 @@ async function main() {
       return ctx;
     };
   } else {
-    // Live mode: load .env.local only if ANTHROPIC_API_KEY is not already set (never log or print the key).
-    if (!process.env.ANTHROPIC_API_KEY) {
+    // Live mode: load .env.local only if no LLM API key is already set (never log or print the key).
+    if (!process.env.ANTHROPIC_API_KEY && !process.env.GEMINI_API_KEY) {
       try {
         process.loadEnvFile(path.join(ROOT, ".env.local"));
       } catch {
         /* checked below */
       }
     }
-    if (!process.env.ANTHROPIC_API_KEY) {
-      console.error("ANTHROPIC_API_KEY is missing (check environment or .env.local). Use --offline for a zero-spend smoke run.");
+    if (!process.env.ANTHROPIC_API_KEY && !process.env.GEMINI_API_KEY) {
+      console.error("No LLM API key found (set ANTHROPIC_API_KEY or GEMINI_API_KEY in environment or .env.local). Use --offline for a zero-spend smoke run.");
       process.exit(2);
     }
   }
